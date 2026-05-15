@@ -15,8 +15,13 @@ export default function HighlightTag({ label, description }: HighlightTagProps) 
       onClick={() => setIsOpen(!isOpen)}
       className="text-left transition-all duration-300 ease-in-out"
     >
-      <div className="flex items-center gap-1.5 py-1 hover:opacity-70 transition-opacity">
-        <span className="text-sm font-semibold text-black/65 tracking-wide">{label}</span>
+      <div className="flex items-center gap-1.5 py-1.5 hover:opacity-70 transition-opacity">
+        <span
+          className="text-[13px] md:text-[15px] font-normal tracking-[0.08em] uppercase text-black/70"
+          style={{ fontFamily: "var(--font-geist-mono)" }}
+        >
+          {label}
+        </span>
         <svg
           className={`w-2.5 h-2.5 text-black/25 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
           fill="none"

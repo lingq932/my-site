@@ -133,7 +133,7 @@ export default function Home() {
         </div>
 
         {/* 照片 - 右侧大图 */}
-        <div className="absolute right-[8%] top-1/2 -translate-y-1/2 w-[45%] md:w-[35%] flex items-center justify-center">
+        <div className="absolute right-[12%] top-[calc(50%+1.5rem)] -translate-y-1/2 w-[45%] md:w-[35%] flex items-center justify-center">
           <div className="shadow-2xl">
             <img
               src="/avatar-v7.png"
@@ -162,7 +162,10 @@ export default function Home() {
           >
             Hello
           </h1>
-          <p className="mt-4 text-sm md:text-base text-black/50">
+          <p
+            className="mt-4 text-lg md:text-xl font-light text-black/30 tracking-wide"
+            style={{ fontFamily: "var(--font-inter)" }}
+          >
             — 我是柳怡，一名 AI 产品经理
           </p>
 
