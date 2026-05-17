@@ -1,4 +1,7 @@
+import NavBar from "@/components/NavBar";
+import ScrollReveal from "@/components/ScrollReveal";
 import HighlightTag from "@/components/HighlightTag";
+import EarlierRole from "@/components/EarlierRole";
 
 const highlights = [
   {
@@ -54,9 +57,24 @@ const experiences = [
 ];
 
 const earlierRoles = [
-  { company: "熊猫不走烘焙", role: "产品运营", period: "2020 - 2021" },
-  { company: "心有灵犀科技", role: "产品运营", period: "2017 - 2019" },
-  { company: "小卡科技", role: "活动运营", period: "2015 - 2017" },
+  {
+    company: "熊猫不走烘焙",
+    role: "产品运营",
+    period: "2020 - 2021",
+    description: "从 0 到 1 搭建运营管理系统（B 端 SaaS）及配送小程序，负责盒马、支付宝等新渠道对接落地",
+  },
+  {
+    company: "心有灵犀科技",
+    role: "产品运营",
+    period: "2017 - 2019",
+    description: "参与车险代理人移动端 SaaS 工具从 0 到 1 搭建，覆盖 6 省上万名代理人，月均保费增长 100%",
+  },
+  {
+    company: "小卡科技",
+    role: "活动运营",
+    period: "2015 - 2017",
+    description: "主导平台级大型活动，大促期间日活增长 40%，累计 5 万订单、520 万营收",
+  },
 ];
 
 const works = [
@@ -64,7 +82,7 @@ const works = [
     tag: "工具",
     title: "AI 日报工具",
     description: "自研效率工具，将每日信息整理从 1 小时/天降至实时推送，已在公司范围内推广应用",
-    link: "#",
+    link: "https://lingq932.github.io/ai-daily/",
     ready: true,
   },
   {
@@ -99,84 +117,74 @@ const contactInfo = [
 export default function Home() {
   return (
     <div className="min-h-screen bg-white">
-      {/* 顶部导航 */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-sm border-b border-black/5">
-        <div className="max-w-7xl mx-auto px-6 md:px-8 py-4 flex items-center justify-center gap-8">
-          <a href="#hero" className="text-xs tracking-[0.15em] uppercase text-black/50 hover:text-black transition-colors">
-            首页
-          </a>
-          <span className="text-black/20">/</span>
-          <a href="#experience" className="text-xs tracking-[0.15em] uppercase text-black/50 hover:text-black transition-colors">
-            经历
-          </a>
-          <span className="text-black/20">/</span>
-          <a href="#works" className="text-xs tracking-[0.15em] uppercase text-black/50 hover:text-black transition-colors">
-            作品
-          </a>
-          <span className="text-black/20">/</span>
-          <a href="#contact" className="text-xs tracking-[0.15em] uppercase text-black/50 hover:text-black transition-colors">
-            联系
-          </a>
-        </div>
-      </nav>
+      <NavBar />
 
       {/* ===== 首页 Hero ===== */}
-      <section id="hero" className="relative min-h-screen pt-14 overflow-hidden">
-        {/* 左侧竖排文字 */}
-        <div className="hidden md:flex absolute left-8 top-1/2 -translate-y-1/2 z-10">
-          <span
-            className="text-[11px] tracking-[0.25em] uppercase text-black/30"
-            style={{ writingMode: "vertical-lr" }}
-          >
-            AI 产品经理
-          </span>
-        </div>
-
-        {/* 照片 - 右侧大图 */}
-        <div className="absolute right-[12%] top-[calc(50%+1.5rem)] -translate-y-1/2 w-[45%] md:w-[35%] flex items-center justify-center">
-          <div className="shadow-2xl">
+      <section id="hero" className="min-h-screen pt-14 bg-[#F5F0EB] overflow-hidden">
+        <div className="flex flex-col md:flex-row min-h-[calc(100vh-3.5rem)]">
+          {/* 左侧：照片 */}
+          <div className="md:w-[45%] relative overflow-hidden group">
             <img
-              src="/avatar-v7.png"
+              src="/avatar-v9.png"
               alt="柳怡"
-              className="w-full h-auto object-cover"
+              className="w-full h-full object-cover transition-all duration-[1.2s] ease-out group-hover:scale-[1.02]"
             />
-          </div>
-        </div>
-
-        {/* 左侧文字内容 */}
-        <div className="relative z-10 min-h-screen flex flex-col justify-center max-w-7xl mx-auto px-6 md:px-20 py-16">
-          <div className="flex gap-10 mb-10">
-            <div>
-              <span className="text-3xl md:text-4xl font-light text-black tracking-tight">5+</span>
-              <p className="text-[11px] text-black/40 mt-1 tracking-wide">AI 产品从 0 到 1</p>
-            </div>
-            <div>
-              <span className="text-3xl md:text-4xl font-light text-black tracking-tight">10</span>
-              <p className="text-[11px] text-black/40 mt-1 tracking-wide">年产品经验</p>
-            </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#F5F0EB]/20 to-transparent" />
           </div>
 
-          <h1
-            className="text-8xl md:text-[12rem] font-light text-black tracking-tight leading-[0.85]"
-            style={{ fontFamily: "var(--font-inter)" }}
-          >
-            Hello
-          </h1>
-          <p
-            className="mt-4 text-lg md:text-xl font-light text-black/30 tracking-wide"
-            style={{ fontFamily: "var(--font-inter)" }}
-          >
-            — 我是柳怡，一名 AI 产品经理
-          </p>
+          {/* 右侧：文字内容 */}
+          <div className="md:w-[55%] flex flex-col justify-center px-8 md:px-16 lg:px-24 py-16">
+            <ScrollReveal delay={100}>
+              <p
+                className="text-3xl md:text-4xl italic text-black/80 mb-4"
+                style={{ fontFamily: "var(--font-serif)" }}
+              >
+                我是
+              </p>
+            </ScrollReveal>
 
-          <div className="flex flex-wrap gap-2 mt-10 max-w-md">
-            {highlights.map((item) => (
-              <HighlightTag
-                key={item.label}
-                label={item.label}
-                description={item.description}
-              />
-            ))}
+            <ScrollReveal delay={250}>
+              <h1
+                className="text-5xl md:text-7xl lg:text-8xl font-bold text-black tracking-[0.08em] leading-[0.95]"
+                style={{ fontFamily: "var(--font-serif)" }}
+              >
+                柳怡
+              </h1>
+            </ScrollReveal>
+
+            <ScrollReveal delay={400}>
+              <p
+                className="mt-8 text-sm md:text-[15px] text-black/50 leading-[1.8] max-w-md"
+                style={{ fontFamily: "var(--font-inter)" }}
+              >
+                10 年产品实战经验，专注 AI 产品从 0 到 1 落地。擅长多 Agent 架构设计与数据指标体系搭建，具备产品与运营复合背景。
+              </p>
+            </ScrollReveal>
+
+            <ScrollReveal delay={550}>
+              <div className="flex gap-10 mt-10">
+                <div className="group/stat">
+                  <span className="text-3xl md:text-4xl font-light text-black tracking-tight transition-colors duration-300 group-hover/stat:text-black/70">5+</span>
+                  <p className="text-[11px] text-black/40 mt-1 tracking-wide">AI 产品从 0 到 1</p>
+                </div>
+                <div className="group/stat">
+                  <span className="text-3xl md:text-4xl font-light text-black tracking-tight transition-colors duration-300 group-hover/stat:text-black/70">10</span>
+                  <p className="text-[11px] text-black/40 mt-1 tracking-wide">年产品经验</p>
+                </div>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delay={700}>
+              <div className="flex flex-wrap gap-2 mt-10 max-w-md">
+                {highlights.map((item) => (
+                  <HighlightTag
+                    key={item.label}
+                    label={item.label}
+                    description={item.description}
+                  />
+                ))}
+              </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -184,100 +192,114 @@ export default function Home() {
       {/* ===== 经历 ===== */}
       <section id="experience" className="scroll-mt-14 border-t border-black/10">
         <div className="max-w-4xl mx-auto px-6 md:px-8 py-20">
-          <h2
-            className="text-5xl md:text-7xl font-light text-black tracking-tight leading-none mb-16"
-            style={{ fontFamily: "var(--font-inter)" }}
-          >
-            Experience
-          </h2>
+          <ScrollReveal>
+            <h2
+              className="text-5xl md:text-7xl font-light text-black tracking-tight leading-none mb-16"
+              style={{ fontFamily: "var(--font-inter)" }}
+            >
+              Experience
+            </h2>
+          </ScrollReveal>
 
           <div className="space-y-16">
-            {experiences.map((exp) => (
-              <div key={exp.company} className="relative pl-8 border-l-2 border-black/10">
-                <div className="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-black" />
-                <div className="mb-3">
-                  <h3 className="text-lg font-semibold text-black">{exp.company}</h3>
-                  <div className="flex items-center gap-3 mt-1">
-                    <span className="text-sm text-black/60">{exp.role}</span>
-                    <span className="text-xs text-black/30">|</span>
-                    <span className="text-sm text-black/40">{exp.period}</span>
+            {experiences.map((exp, idx) => (
+              <ScrollReveal key={exp.company} delay={idx * 150}>
+                <div className="relative pl-8 border-l-2 border-black/10 hover:border-black/25 transition-colors duration-500">
+                  <div className="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-black" />
+                  <div className="mb-3">
+                    <h3 className="text-lg font-semibold text-black">{exp.company}</h3>
+                    <div className="flex items-center gap-3 mt-1">
+                      <span className="text-sm text-black/60">{exp.role}</span>
+                      <span className="text-xs text-black/30">|</span>
+                      <span className="text-sm text-black/40">{exp.period}</span>
+                    </div>
                   </div>
+                  <ul className="space-y-2.5">
+                    {exp.highlights.map((item, i) => (
+                      <li key={i} className="text-sm text-black/60 leading-relaxed pl-4 relative before:content-['·'] before:absolute before:left-0 before:text-black/30">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="space-y-2.5">
-                  {exp.highlights.map((item, i) => (
-                    <li key={i} className="text-sm text-black/60 leading-relaxed pl-4 relative before:content-['·'] before:absolute before:left-0 before:text-black/30">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
 
-          <div className="mt-16 pt-10 border-t border-black/10">
-            <h3 className="text-xs tracking-[0.2em] uppercase text-black/40 mb-6">更早经历</h3>
-            <div className="flex flex-wrap gap-x-10 gap-y-3">
-              {earlierRoles.map((item) => (
-                <div key={item.company} className="flex items-center gap-3">
-                  <span className="text-sm text-black/70">{item.company}</span>
-                  <span className="text-xs text-black/30">{item.role}</span>
-                  <span className="text-xs text-black/25">{item.period}</span>
-                </div>
-              ))}
+          <ScrollReveal delay={300}>
+            <div className="mt-16 pt-10 border-t border-black/10">
+              <h3 className="text-xs tracking-[0.2em] uppercase text-black/40 mb-6">更早经历</h3>
+              <div className="grid grid-cols-3 gap-x-10 gap-y-3">
+                {earlierRoles.map((item) => (
+                  <EarlierRole
+                    key={item.company}
+                    company={item.company}
+                    role={item.role}
+                    period={item.period}
+                    description={item.description}
+                  />
+                ))}
+              </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
       {/* ===== 作品 ===== */}
-      <section id="works" className="scroll-mt-14 border-t border-black/10">
+      <section id="works" className="scroll-mt-14 border-t border-black/10 bg-[#FAFAF8]">
         <div className="max-w-5xl mx-auto px-6 md:px-8 py-20">
-          <h2
-            className="text-5xl md:text-7xl font-light text-black tracking-tight leading-none"
-            style={{ fontFamily: "var(--font-inter)" }}
-          >
-            Works
-          </h2>
-          <p className="mt-4 text-sm text-black/40 mb-16">个人作品与项目实践</p>
+          <ScrollReveal>
+            <h2
+              className="text-5xl md:text-7xl font-light text-black tracking-tight leading-none"
+              style={{ fontFamily: "var(--font-inter)" }}
+            >
+              Works
+            </h2>
+            <p className="mt-4 text-sm text-black/40 mb-16">个人作品与项目实践</p>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {works.map((work) => (
-              <div
-                key={work.title}
-                className={`group relative flex flex-col justify-between p-8 min-h-[280px] border transition-all duration-300 ${
-                  work.ready
-                    ? "border-black/10 hover:border-black/30 hover:shadow-lg"
-                    : "border-dashed border-black/10"
-                }`}
-              >
-                <div>
-                  <span
-                    className={`inline-block text-[10px] tracking-[0.15em] uppercase px-2.5 py-1 mb-6 ${
-                      work.ready ? "bg-black text-white" : "bg-black/5 text-black/30"
-                    }`}
-                  >
-                    {work.tag}
-                  </span>
-                  <h3 className={`text-xl font-semibold mb-3 ${work.ready ? "text-black" : "text-black/25"}`}>
-                    {work.title}
-                  </h3>
-                  <p className={`text-sm leading-relaxed ${work.ready ? "text-black/55" : "text-black/20"}`}>
-                    {work.description}
-                  </p>
-                </div>
-                <div className="mt-8">
-                  {work.ready && work.link ? (
-                    <a
-                      href={work.link}
-                      className="inline-flex items-center gap-1.5 text-xs tracking-[0.1em] uppercase text-black/50 hover:text-black transition-colors border-b border-black/20 hover:border-black/50 pb-0.5"
+            {works.map((work, idx) => (
+              <ScrollReveal key={work.title} delay={idx * 120}>
+                <div
+                  className={`group relative flex flex-col justify-between p-8 min-h-[280px] border transition-all duration-500 ${
+                    work.ready
+                      ? "border-black/10 hover:border-black/30 hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] hover:-translate-y-1 bg-white"
+                      : "border-dashed border-black/8 bg-white/50"
+                  }`}
+                >
+                  <div>
+                    <span
+                      className={`inline-block text-[10px] tracking-[0.15em] uppercase px-2.5 py-1 mb-6 transition-all duration-300 ${
+                        work.ready
+                          ? "bg-black text-white group-hover:bg-black/85"
+                          : "bg-black/5 text-black/30"
+                      }`}
                     >
-                      查看详情 ↗
-                    </a>
-                  ) : (
-                    <span className="text-xs text-black/15 tracking-wide">即将上线</span>
-                  )}
+                      {work.tag}
+                    </span>
+                    <h3 className={`text-xl font-semibold mb-3 ${work.ready ? "text-black" : "text-black/25"}`}>
+                      {work.title}
+                    </h3>
+                    <p className={`text-sm leading-relaxed ${work.ready ? "text-black/55" : "text-black/20"}`}>
+                      {work.description}
+                    </p>
+                  </div>
+                  <div className="mt-8">
+                    {work.ready && work.link ? (
+                      <a
+                        href={work.link}
+                        className="inline-flex items-center gap-1.5 text-xs tracking-[0.1em] uppercase text-black/50 hover:text-black transition-colors duration-300 border-b border-black/20 hover:border-black/50 pb-0.5 group/link"
+                      >
+                        查看详情
+                        <span className="inline-block transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5">↗</span>
+                      </a>
+                    ) : (
+                      <span className="text-xs text-black/15 tracking-wide">即将上线</span>
+                    )}
+                  </div>
                 </div>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -286,32 +308,59 @@ export default function Home() {
       {/* ===== 联系 ===== */}
       <section id="contact" className="scroll-mt-14 border-t border-black/10">
         <div className="max-w-4xl mx-auto px-6 md:px-8 py-20">
-          <h2
-            className="text-5xl md:text-7xl font-light text-black tracking-tight leading-none"
-            style={{ fontFamily: "var(--font-inter)" }}
-          >
-            Contact
-          </h2>
-          <p className="mt-4 text-sm text-black/40 mb-16">期待与你交流</p>
+          <ScrollReveal>
+            <h2
+              className="text-5xl md:text-7xl font-light text-black tracking-tight leading-none"
+              style={{ fontFamily: "var(--font-inter)" }}
+            >
+              Contact
+            </h2>
+            <p className="mt-4 text-sm text-black/40 mb-16">期待与你交流</p>
+          </ScrollReveal>
 
           <div className="space-y-10">
-            {contactInfo.map((item) => (
-              <div key={item.label}>
-                <span className="text-[10px] tracking-[0.2em] uppercase text-black/30 block mb-2">
-                  {item.label}
-                </span>
-                <a
-                  href={item.href}
-                  className="text-2xl md:text-3xl font-light text-black hover:text-black/60 transition-colors"
-                  style={{ fontFamily: "var(--font-inter)" }}
-                >
-                  {item.value}
-                </a>
-              </div>
+            {contactInfo.map((item, idx) => (
+              <ScrollReveal key={item.label} delay={idx * 150}>
+                <div className="group/contact">
+                  <span className="text-[10px] tracking-[0.2em] uppercase text-black/30 block mb-2">
+                    {item.label}
+                  </span>
+                  <a
+                    href={item.href}
+                    className="text-2xl md:text-3xl font-light text-black hover:text-black/60 transition-colors duration-300 relative inline-block"
+                    style={{ fontFamily: "var(--font-inter)" }}
+                  >
+                    {item.value}
+                    <span className="absolute -bottom-1 left-0 w-0 h-px bg-black/30 transition-all duration-500 group-hover/contact:w-full" />
+                  </a>
+                </div>
+              </ScrollReveal>
             ))}
           </div>
+
+          <ScrollReveal delay={400}>
+            <div className="mt-16 pt-10 border-t border-black/10">
+              <p className="text-sm text-black/35 leading-relaxed max-w-lg">
+                目前开放新机会，对 AI 产品方向尤其感兴趣。如果你正在寻找有 AI 落地经验的产品经理，欢迎随时联系。
+              </p>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
+
+      {/* ===== Footer ===== */}
+      <footer className="border-t border-black/5 bg-[#FAFAF8]">
+        <div className="max-w-5xl mx-auto px-6 md:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-black/25 tracking-wide">
+            © 2026 柳怡 · AI 产品经理
+          </p>
+          <div className="flex items-center gap-6">
+            <a href="#hero" className="text-xs text-black/25 hover:text-black/50 transition-colors duration-300 tracking-wide">
+              回到顶部 ↑
+            </a>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
