@@ -58,15 +58,9 @@ const experiences = [
 
 const earlierRoles = [
   {
-    company: "熊猫不走烘焙",
-    role: "产品运营",
-    period: "2020 - 2021",
-    description: "从 0 到 1 搭建运营管理系统（B 端 SaaS）及配送小程序，负责盒马、支付宝等新渠道对接落地",
-  },
-  {
     company: "心有灵犀科技",
     role: "产品运营",
-    period: "2017 - 2019",
+    period: "2017 - 2021",
     description: "参与车险代理人移动端 SaaS 工具从 0 到 1 搭建，覆盖 6 省上万名代理人，月均保费增长 100%",
   },
   {
